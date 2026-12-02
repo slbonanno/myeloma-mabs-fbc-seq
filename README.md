@@ -47,7 +47,7 @@ All notebooks are in `notebooks/` and read the tidy table written by notebook 02
 
 **Step 1. Tidy the GEO tables (notebook 02).** Reads the four processed DESeq2 tables (H929 vs PBMC, U266 vs PBMC, and the ROR1 pilot with FBC and with conventional panning) and saves one table with columns `comparison`, `hcdr3`, `log2fc`, `padj`, `pvalue`, `base_mean`, `length`.
 
-**Step 2. Which HCDR3s are enriched on myeloma cells (figures 1 and 2).** Each dot is one HCDR3. Right means more abundant in the myeloma output, up means more significant.
+**Step 2. Which HCDR3s are enriched on myeloma cells (figures 1 and 2).** Each dot is one HCDR3. Right means more abundant in the myeloma output, up means more significant. The top 12 enriched HCDR3 amino acid sequences are labeled.
 
 ![H929 vs PBMC volcano](figures/fig01_volcano_H929_vs_PBMC.png)
 ![U266 vs PBMC volcano](figures/fig02_volcano_U266_vs_PBMC.png)
@@ -56,10 +56,10 @@ All notebooks are in `notebooks/` and read the tidy table written by notebook 02
 
 ![H929 vs U266](figures/fig03_h929_vs_u266_specificity_scatter.png)
 
-**Step 4. What do enriched HCDR3s look like? (figures 4 to 6).** Length distribution, amino acid use relative to all HCDR3s, and a sequence logo at the most common length.
+**Step 4. What do enriched HCDR3s look like? (figures 4 to 6).** Length distribution, amino acid logos per myeloma cell line (relative to the library background), and a pooled amino acid logo at the most common length. Amino acids use the standard chemistry coloring (polar green, neutral purple, basic blue, acidic red, hydrophobic black).
 
 ![HCDR3 length](figures/fig04_hcdr3_length_distribution.png)
-![Amino acid composition](figures/fig05_amino_acid_composition.png)
+![Amino acid logos by cell line](figures/fig05_amino_acid_composition.png)
 ![Sequence logo](figures/fig06_hcdr3_sequence_logo.png)
 
 **Step 5. Does FBC beat conventional panning? (figure 7).** In the ROR1 pilot, FBC gives far more enriched HCDR3s than conventional panning (119 vs 1 at log2 fold change of at least 1 and adjusted p of at most 0.05).
