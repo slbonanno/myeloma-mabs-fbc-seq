@@ -50,25 +50,49 @@ All notebooks are in `notebooks/` and read the tidy table written by notebook 02
 **Step 2. Which HCDR3s are enriched on myeloma cells (figures 1 and 2).** Each dot is one HCDR3. Right means more abundant in the myeloma output, up means more significant. The top 12 enriched HCDR3 amino acid sequences are labeled.
 
 ![H929 vs PBMC volcano](figures/fig01_volcano_H929_vs_PBMC.png)
+
+**Figure 1.** Each dot is one HCDR3 (heavy-chain CDR3) amino acid sequence: x is log2 fold change in abundance (H929 / healthy PBMC), y is -log10 adjusted p value (DESeq2). Purple dots pass both dashed cutoffs (log2 fold change of at least 3, adjusted p of at most 1e-4); labels with leader lines show the 12 most significant, colored by the amino acid scheme.
+
 ![U266 vs PBMC volcano](figures/fig02_volcano_U266_vs_PBMC.png)
+
+**Figure 2.** Same as Figure 1 for U266 myeloma cells versus healthy PBMCs.
+
 
 **Step 3. Do both cell lines select the same clones? (figure 3).** HCDR3s in the upper right bind both lines and avoid PBMCs. HCDR3s along one axis are specific to one line.
 
 ![H929 vs U266](figures/fig03_h929_vs_u266_specificity_scatter.png)
 
+**Figure 3.** Each dot is an HCDR3 seen in both comparisons: x is log2 fold change on H929, y on U266, and dashed lines mark the cutoff of 3. Upper right (yellow) is enriched on both lines; lower right (purple) is H929 only; upper left (red) is U266 only; grey is not enriched (cutoffs also require adjusted p of at most 1e-4).
+
+
 **Step 4. What do enriched HCDR3s look like? (figures 4 to 6).** Length distribution, amino acid logos per myeloma cell line (relative to the library background), and a pooled amino acid logo at the most common length. Amino acids use the standard chemistry coloring (polar green, neutral purple, basic blue, acidic red, hydrophobic black).
 
 ![HCDR3 length](figures/fig04_hcdr3_length_distribution.png)
+
+**Figure 4.** Share of HCDR3s at each length (amino acids) for all HCDR3s tested (grey) and the HCDR3s enriched on H929 or U266 (purple). A shift between the bars means enriched binders favor longer or shorter HCDR3s than the library.
+
 ![Amino acid logos by cell line](figures/fig05_amino_acid_composition.png)
+
+**Figure 5.** Amino acid logos of the enriched HCDR3s of each line's most common length; letter height is information (bits) relative to the amino acid composition of all HCDR3s tested, so tall letters are over-represented at that position.
+
 ![Sequence logo](figures/fig06_hcdr3_sequence_logo.png)
+
+**Figure 6.** Amino acid logo of the pooled enriched HCDR3s (both lines) at the most common length; letter height is information (bits) versus a uniform background, so tall letters mark conserved positions.
+
 
 **Step 5. Does FBC beat conventional panning? (figure 7).** In the ROR1 pilot, FBC gives far more enriched HCDR3s than conventional panning (119 vs 1 at log2 fold change of at least 1 and adjusted p of at most 0.05).
 
 ![ROR1 pilot](figures/fig07_ror1_pilot_fbc_vs_conventional.png)
 
+**Figure 7.** ROR1-positive versus ROR1-negative HEK293 panning outputs for FBC (left) and conventional panning (right), with the same axes and dashed cutoffs as Figure 1. Purple dots are enriched on ROR1-positive cells and are all labeled with their HCDR3 sequence.
+
+
 **Step 6. Sequence liabilities (figure 8).** Simple rule-based flags: N-linked glycosylation motif, unpaired cysteine, deamidation (NG) and isomerization (DG) hotspots, oxidation-prone residues.
 
 ![Sequence liabilities](figures/fig08_sequence_liabilities.png)
+
+**Figure 8.** Share of enriched HCDR3s carrying each rule-based liability flag (glycosylation motif, unpaired cysteine, NG, DG, M or W); the title gives the share with no flags.
+
 
 **Comparison to the paper.** The paper prioritized 151 non-redundant HCDR3s using three filters (differential abundance, adjusted significance, and a minimum abundance in the myeloma outputs), recovered 55 binders as unique Fabs, and characterized 14 in four reactivity clusters. Our hit thresholds (`LOG2FC_MIN`, `PADJ_MAX` in each figure notebook) are an interpretation of the paper's cutoffs; check that the counts are close to the paper's Figure 2.
 
@@ -84,13 +108,22 @@ This section is an extension of the paper, and AlphaFold antibody-antigen predic
 
 ![Fv model HCDR3 error](figures/fig21_fv_model_hcdr3_error.png)
 
+**Figure 9.** Each dot is one clone: x is HCDR3 length, y is ImmuneBuilder's mean predicted error for the HCDR3 (Å), and color is its predicted error over the whole VH. Higher means a less reliable model.
+
+
 **Step 8. Antibody-antigen complexes (notebooks 22 and 23).** Notebook 22 writes inputs for AlphaFold Server (VH, VL and the antigen's extracellular domain from UniProt). Notebook 23 summarizes ipTM (interface confidence) per clone. The test: do the five anti-PTPRG clones get consistent epitopes, and do clones from different competition clusters get different ones?
 
 ![AlphaFold interface confidence](figures/fig23_alphafold_interface_confidence.png)
 
+**Figure 10.** ipTM (interface predicted TM-score) of the best AlphaFold 3 model per clone, with a dashed line at 0.6. Higher means more confidence in the antibody-antigen interface.
+
+
 **Step 9. Next-round library design (notebook 30).** Builds a position-specific amino acid profile from the enriched HCDR3s at the most common length, blends it with the background profile to keep diversity, samples designs, removes sequence liabilities and ranks them. The output (`data/processed/designed_hcdr3_candidates.csv`) can feed either a biased panning library or direct synthesis.
 
 ![Position-specific amino acid profile](figures/fig30_next_library_position_profile.png)
+
+**Figure 11.** Heatmap of amino acid frequency (%, color) at each HCDR3 position among enriched HCDR3s of the most common length, weighted by enrichment. This profile drives the next-round library design.
+
 
 ### 4. Proposed validation (not yet run)
 
