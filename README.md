@@ -98,7 +98,11 @@ All notebooks are in `notebooks/` and read the tidy table written by notebook 02
 
 ### 2. Sequences to model
 
-The supplement lists full heavy and light chain sequences for 15 selected mAbs. Notebook 20 extracts their rabbit VH and VL (the HCDR3s it finds match the paper's identifiers). Five of them (HW-1, HW-17, HW-25, HW-42, HW-70) are anti-PTPRG Fabs with SPR affinities in the paper. They are the set for which we can check modeling against measured data. For the rest of the HCDR3 pool, only HCDR3 is known, with no antigen label.
+**What we did.** The NGS only read HCDR3, so it cannot give us full antibodies. The authors recovered full Fabs another way: for each prioritized HCDR3 they designed a primer specific to it and ran around-the-horn PCR on the round 2 phagemid DNA from the myeloma panning outputs. Because VH and VL sit on the same phagemid, the amplified phagemid carries the paired light chain. They cloned and expressed these Fabs and screened them for binding. The paper's supplement lists the resulting full heavy and light chain sequences for 15 clones, the target antigen of each (Table S1: PTPRG, GARS, CADM1 or ICAM1, with none listed for HW-8 and TH9-022), and SPR data for the five anti-PTPRG Fabs (Supplemental Figure 5).
+
+Notebook 20 parses the supplement and extracts each clone's rabbit VH and VL (the HCDR3s it finds match the paper's identifiers); the antigen for each clone is typed in from Table S1. The five anti-PTPRG clones (HW-1, HW-17, HW-25, HW-42, HW-70) are the set for which modeling can be checked against measured affinities. For the rest of the HCDR3 pool, only HCDR3 is known, with no antigen or light chain. One HCDR3 can sit with different light chains in the selected pool, so a recovered VL is a real, tested partner but not necessarily the only one.
+
+For AlphaFold, notebook 22 then takes each clone's VH and VL amino acid sequences plus the amino acid sequence of its antigen's extracellular domain (from UniProt) and writes them as inputs. Eight clones were run on AlphaFold Server (PTPRG x5, CADM1 x2, ICAM1 x1); the five GARS clones were skipped because GARS is an intracellular enzyme with no extracellular domain.
 
 ### 3. Structure modeling and variant design
 
@@ -111,7 +115,7 @@ This section is an extension of the paper, and AlphaFold antibody-antigen predic
 **Figure 9.** Each dot is one clone: x is HCDR3 length, y is ImmuneBuilder's mean predicted error for the HCDR3 (Å), and color is its predicted error over the whole VH. Higher means a less reliable model.
 
 
-**Step 8. Antibody-antigen complexes (notebooks 22 and 23).** Notebook 22 writes inputs for AlphaFold Server (VH, VL and the antigen's extracellular domain from UniProt). Notebook 23 summarizes ipTM (interface confidence) per clone. The test: do the five anti-PTPRG clones get consistent epitopes, and do clones from different competition clusters get different ones?
+**Step 8. Antibody-antigen complexes (notebooks 22 and 23).** Notebook 22 writes inputs for AlphaFold Server: three protein chains per job (the antibody's VH, its VL, and the antigen's extracellular domain from UniProt). The variable domains are enough because the antigen contact comes from them, and AlphaFold predicts the antibody-antigen docking pose rather than adding any missing sequence. Notebook 23 summarizes ipTM (interface confidence) per clone. The test: do the five anti-PTPRG clones get consistent epitopes, and do clones from different competition clusters get different ones?
 
 ![AlphaFold interface confidence](figures/fig23_alphafold_interface_confidence.png)
 
